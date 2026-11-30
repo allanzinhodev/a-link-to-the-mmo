@@ -3,6 +3,7 @@
   "monsters": {
     "gosma": { "name": "Gosma", "look": 200, "health": 20, "speed": 28, "damage": 8, "sight": 96, "script": "andarilho.lua" },
     "espinhudo": { "name": "Espinhudo", "look": 202, "health": 40, "speed": 40, "damage": 14, "sight": 128, "script": "andarilho.lua" },
+    "tronco": { "name": "Tronco", "look": 203, "health": 30, "speed": 24, "damage": 10, "sight": 96, "script": "andarilho.lua" },
     "morcego": { "name": "Morcego", "look": 201, "health": 14, "speed": 56, "damage": 6, "sight": 112, "script": "morcego.lua" }
   }
 }

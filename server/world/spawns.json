@@ -26,11 +26,11 @@
       "respawnSeconds": 20
     },
     {
-      "monster": "espinhudo",
+      "monster": "tronco",
       "x": 50,
       "y": 55,
       "radius": 14,
-      "count": 5,
+      "count": 6,
       "respawnSeconds": 40
     },
     {

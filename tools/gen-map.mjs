@@ -11,7 +11,7 @@ mkdirSync(join(WORLD, 'npcs'), { recursive: true });
 
 const W = 256, H = 256;
 const G = { grass: 1, flowers: 2, dirt: 3, sand: 4, water: 5, stone: 6, caveFloor: 7, caveWall: 8, wood: 9 };
-const I = { tree: 100, bush: 101, rock: 102, fence: 103, wall: 104, roof: 105, door: 106, sign: 107, chest: 108, well: 109, caveEntrance: 110 };
+const I = { tree: 100, bush: 101, rock: 102, fence: 103, wall: 104, roof: 105, door: 106, sign: 107, chest: 108, fountain: 109, caveEntrance: 110, house: 111, blocker: 112 };
 
 const r = rng(20261130);
 const ground = new Array(W * H).fill(G.grass);
@@ -36,8 +36,8 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 // Floresta a noroeste (árvores densas com clareiras).
 for (let y = 6; y < 95; y++) for (let x = 6; x < 100; x++) {
   const edge = Math.min(x - 6, y - 6, 100 - x, 95 - y);
-  const density = edge < 6 ? 0.3 + edge * 0.06 : 0.55;
-  if (r() < density) put(x, y, r() < 0.85 ? I.tree : I.bush);
+  const density = edge < 6 ? 0.15 + edge * 0.04 : 0.35;
+  if (r() < density) put(x, y, r() < 0.8 ? I.tree : I.bush);
 }
 
 // Caverna a sudeste: bloco de parede com corredores escavados.
@@ -65,22 +65,13 @@ put(cave.x + 45, cave.y + 60, I.chest);
 const village = { x: 104, y: 104, w: 48, h: 40 };
 for (let y = village.y; y < village.y + village.h; y++) for (let x = village.x; x < village.x + village.w; x++) clear(x, y);
 fill(village.x + 16, village.y + 14, 16, 12, G.stone);
-put(village.x + 24, village.y + 19, I.well);
 
-function house(x, y, w, h) {
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const roof = j < h - 2;
-    put(x + i, y + j, roof ? I.roof : I.wall);
-  }
-  const doorX = x + (w >> 1);
-  clear(doorX, y + h - 1); put(doorX, y + h - 1, I.door);
-  fill(doorX, y + h, 1, 3, G.dirt);
+// Casa 5x5: o desenho inteiro fica no tile de baixo à esquerda e os outros tiles são bloqueio.
+function house(x, y) {
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) clear(x + i, y + j);
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) put(x + i, y + j, i === 0 && j === 4 ? I.house : I.blocker);
+  fill(x + 2, y + 5, 1, 3, G.dirt);
 }
-house(village.x + 3, village.y + 3, 7, 5);
-house(village.x + 14, village.y + 2, 8, 6);
-house(village.x + 34, village.y + 3, 7, 5);
-house(village.x + 3, village.y + 28, 7, 5);
-house(village.x + 36, village.y + 28, 8, 5);
 put(village.x + 22, village.y + 27, I.sign);
 
 // Cerca em volta da vila, com aberturas nos quatro lados.
@@ -109,6 +100,15 @@ path(midX, midY, lake.x - lake.rx - 3, lake.y);  // lago
 path(midX, midY, cave.x + 10, cave.y - 2); // caverna
 path(midX, midY, 40, 220);                 // campos do sul
 path(midX, midY, midX, 10);                // norte
+
+// Casas e fonte depois dos caminhos, para nenhum caminho apagar parte delas.
+// Fonte 3x3: o desenho fica no tile de baixo do meio e o resto é bloqueio.
+for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { clear(village.x + 23 + i, village.y + 18 + j); put(village.x + 23 + i, village.y + 18 + j, i === 1 && j === 2 ? I.fountain : I.blocker); }
+house(village.x + 4, village.y + 3);
+house(village.x + 14, village.y + 3);
+house(village.x + 34, village.y + 3);
+house(village.x + 4, village.y + 27);
+house(village.x + 36, village.y + 27);
 
 // Pedras e arbustos soltos nos campos.
 for (let i = 0; i < 500; i++) {
@@ -144,7 +144,7 @@ const spawns = {
     { monster: 'gosma', x: 140, y: 175, radius: 10, count: 6, respawnSeconds: 20 },
     { monster: 'gosma', x: 60, y: 160, radius: 12, count: 6, respawnSeconds: 20 },
     { monster: 'gosma', x: 128, y: 60, radius: 10, count: 5, respawnSeconds: 20 },
-    { monster: 'espinhudo', x: 50, y: 55, radius: 14, count: 5, respawnSeconds: 40 },
+    { monster: 'tronco', x: 50, y: 55, radius: 14, count: 6, respawnSeconds: 40 },
     { monster: 'espinhudo', x: 40, y: 215, radius: 10, count: 4, respawnSeconds: 40 },
     { monster: 'morcego', x: cave.x + 20, y: cave.y + 20, radius: 6, count: 4, respawnSeconds: 30 },
     { monster: 'morcego', x: cave.x + 60, y: cave.y + 30, radius: 6, count: 4, respawnSeconds: 30 },

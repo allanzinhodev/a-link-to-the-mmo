@@ -5,7 +5,10 @@
     "tiles": "sprites/tiles.png",
     "items": "sprites/items.png",
     "creatures": "sprites/creatures.png",
-    "effects": "sprites/effects.png"
+    "effects": "sprites/effects.png",
+    "hero": "sprites/hero.png",
+    "villager": "sprites/villager.png",
+    "log": "sprites/log.png"
   },
   "tiles": {
     "1": {
@@ -81,7 +84,7 @@
       "solid": true
     },
     "9": {
-      "name": "Piso de madeira",
+      "name": "Calçada",
       "sheet": "tiles",
       "x": 128,
       "y": 0,
@@ -96,13 +99,15 @@
       "sheet": "items",
       "x": 0,
       "y": 0,
-      "w": 16,
-      "h": 16
+      "w": 32,
+      "h": 32,
+      "ox": -8,
+      "oy": -16
     },
     "101": {
       "name": "Arbusto",
       "sheet": "items",
-      "x": 16,
+      "x": 32,
       "y": 0,
       "w": 16,
       "h": 16
@@ -110,7 +115,7 @@
     "102": {
       "name": "Pedra",
       "sheet": "items",
-      "x": 32,
+      "x": 48,
       "y": 0,
       "w": 16,
       "h": 16
@@ -118,15 +123,15 @@
     "103": {
       "name": "Cerca",
       "sheet": "items",
-      "x": 48,
+      "x": 64,
       "y": 0,
       "w": 16,
       "h": 16
     },
     "104": {
-      "name": "Parede de casa",
+      "name": "Parede de madeira",
       "sheet": "items",
-      "x": 64,
+      "x": 80,
       "y": 0,
       "w": 16,
       "h": 16
@@ -134,7 +139,7 @@
     "105": {
       "name": "Telhado",
       "sheet": "items",
-      "x": 80,
+      "x": 96,
       "y": 0,
       "w": 16,
       "h": 16
@@ -142,15 +147,17 @@
     "106": {
       "name": "Porta",
       "sheet": "items",
-      "x": 96,
+      "x": 112,
       "y": 0,
       "w": 16,
-      "h": 16
+      "h": 32,
+      "ox": 0,
+      "oy": -16
     },
     "107": {
       "name": "Placa",
       "sheet": "items",
-      "x": 112,
+      "x": 128,
       "y": 0,
       "w": 16,
       "h": 16
@@ -158,49 +165,73 @@
     "108": {
       "name": "Baú",
       "sheet": "items",
-      "x": 128,
-      "y": 0,
-      "w": 16,
-      "h": 16
-    },
-    "109": {
-      "name": "Poço",
-      "sheet": "items",
       "x": 144,
       "y": 0,
       "w": 16,
       "h": 16
     },
-    "110": {
-      "name": "Entrada de caverna",
+    "109": {
+      "name": "Fonte",
       "sheet": "items",
       "x": 160,
       "y": 0,
+      "w": 48,
+      "h": 48,
+      "ox": -16,
+      "oy": -32
+    },
+    "110": {
+      "name": "Entrada de caverna",
+      "sheet": "items",
+      "x": 208,
+      "y": 0,
       "w": 16,
       "h": 16
+    },
+    "111": {
+      "name": "Casa",
+      "sheet": "items",
+      "x": 224,
+      "y": 0,
+      "w": 80,
+      "h": 80,
+      "ox": 0,
+      "oy": -64
+    },
+    "112": {
+      "name": "Bloqueio",
+      "sheet": "items",
+      "x": 304,
+      "y": 0,
+      "w": 16,
+      "h": 16,
+      "editorOnly": true
     }
   },
   "creatures": {
     "1": {
-      "name": "Viajante",
+      "name": "Aventureiro",
       "kind": "outfit",
-      "sheet": "creatures",
+      "sheet": "hero",
       "x": 0,
       "y": 0,
-      "frameW": 16,
-      "frameH": 24,
+      "frameW": 32,
+      "frameH": 32,
       "animations": {
         "idle": [
           0
         ],
         "walk": [
-          1,
           0,
+          1,
           2,
-          0
+          3
         ],
         "attack": [
-          3
+          4,
+          5,
+          6,
+          7
         ]
       },
       "directions": [
@@ -384,26 +415,55 @@
         "east"
       ]
     },
-    "300": {
-      "name": "Ancião",
-      "kind": "npc",
-      "sheet": "creatures",
-      "x": 448,
+    "203": {
+      "name": "Tronco",
+      "kind": "monster",
+      "sheet": "log",
+      "x": 0,
       "y": 0,
-      "frameW": 16,
-      "frameH": 24,
+      "frameW": 32,
+      "frameH": 32,
       "animations": {
         "idle": [
           0
         ],
         "walk": [
-          1,
           0,
+          1,
           2,
-          0
+          3
         ],
         "attack": [
+          0
+        ]
+      },
+      "directions": [
+        "south",
+        "west",
+        "north",
+        "east"
+      ]
+    },
+    "300": {
+      "name": "Ancião",
+      "kind": "npc",
+      "sheet": "villager",
+      "x": 0,
+      "y": 0,
+      "frameW": 16,
+      "frameH": 32,
+      "animations": {
+        "idle": [
+          0
+        ],
+        "walk": [
+          0,
+          1,
+          2,
           3
+        ],
+        "attack": [
+          0
         ]
       },
       "directions": [

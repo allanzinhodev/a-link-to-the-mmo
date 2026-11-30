@@ -47,7 +47,7 @@
     },
     {
       "id": 9,
-      "name": "Piso de madeira",
+      "name": "Calçada",
       "flags": []
     }
   ],
@@ -82,7 +82,7 @@
     },
     {
       "id": 104,
-      "name": "Parede de casa",
+      "name": "Parede de madeira",
       "flags": [
         "blocking"
       ]
@@ -115,7 +115,7 @@
     },
     {
       "id": 109,
-      "name": "Poço",
+      "name": "Fonte",
       "flags": [
         "blocking"
       ]
@@ -124,6 +124,20 @@
       "id": 110,
       "name": "Entrada de caverna",
       "flags": []
+    },
+    {
+      "id": 111,
+      "name": "Casa",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Bloqueio",
+      "flags": [
+        "blocking"
+      ]
     }
   ]
 }

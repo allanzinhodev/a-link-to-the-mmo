@@ -4,7 +4,7 @@
   "type": "module",
   "workspaces": ["client", "mapeditor"],
   "scripts": {
-    "gen:assets": "node tools/gen-assets.mjs && node tools/gen-music.mjs",
+    "gen:assets": "node tools/gen-assets.mjs && python3 tools/import_armm1998.py && node tools/gen-music.mjs",
     "gen:map": "node tools/gen-map.mjs",
     "build:wasm": "bash core/build-wasm.sh",
     "check:protocol": "node tools/check-protocol.mjs",
