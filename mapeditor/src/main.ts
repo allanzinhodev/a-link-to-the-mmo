@@ -60,12 +60,13 @@ async function init() {
   requestAnimationFrame(frame);
 }
 
-function thumb(images: Record<string, HTMLImageElement>, r: { sheet: string; x: number; y: number; w: number; h: number }, size = 32) {
+function thumb(images: Record<string, HTMLImageElement>, r: { sheet: string; x: number; y: number; w: number; h: number; editorOnly?: boolean }, size = 32) {
   const c = document.createElement('canvas');
   c.width = r.w; c.height = r.h;
   c.style.width = `${size}px`; c.style.height = `${(size * r.h) / r.w}px`;
   const ctx = c.getContext('2d')!;
-  ctx.drawImage(images[r.sheet], r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  if (r.editorOnly) { ctx.fillStyle = '#e23a3a88'; ctx.fillRect(0, 0, r.w, r.h); }
+  else ctx.drawImage(images[r.sheet], r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
   return c;
 }
 
@@ -83,7 +84,7 @@ function buildToolbar() {
 }
 
 function buildPalette(images: Record<string, HTMLImageElement>) {
-  const make = (container: HTMLElement, entries: [string, { name: string; sheet: string; x: number; y: number; w: number; h: number }][], current: () => number, pick: (id: number) => void, toolFor: Tool) => {
+  const make = (container: HTMLElement, entries: [string, { name: string; sheet: string; x: number; y: number; w: number; h: number; editorOnly?: boolean }][], current: () => number, pick: (id: number) => void, toolFor: Tool) => {
     container.innerHTML = '';
     for (const [id, r] of entries) {
       const b = document.createElement('button');
@@ -281,9 +282,16 @@ function frame(now: number) {
   const x0 = Math.max(0, Math.floor(camX / TILE)), y0 = Math.max(0, Math.floor(camY / TILE));
   const x1 = Math.min(model.width - 1, Math.ceil((camX + renderer.width) / TILE)), y1 = Math.min(model.height - 1, Math.ceil((camY + renderer.height) / TILE));
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) sprites.tile(model.ground[y * model.width + x], x * TILE - camX, y * TILE - camY);
+  // Itens grandes são ancorados embaixo: varre uma margem extra para não sumirem na borda.
+  for (let y = Math.max(0, y0 - 1); y <= Math.min(model.height - 1, y1 + 5); y++)
+    for (let x = Math.max(0, x0 - 2); x <= Math.min(model.width - 1, x1 + 2); x++) {
+      const stack = model.items.get(y * model.width + x);
+      if (stack) for (const id of stack) sprites.item(id, x * TILE - camX, y * TILE - camY);
+    }
+  // Marcadores de bloqueio (invisíveis no jogo) por cima de tudo.
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const stack = model.items.get(y * model.width + x);
-    if (stack) for (const id of stack) sprites.item(id, x * TILE - camX, y * TILE - camY);
+    if (stack) for (const id of stack) if (catalog.items[id]?.editorOnly) sprites.item(id, x * TILE - camX, y * TILE - camY, 1, true);
   }
   for (const n of npcs) sprites.creature(n.data.look, 0, 'idle', now, n.data.x * TILE + 8 - camX, n.data.y * TILE + 12 - camY,
     { tint: n === selectedNpc ? [1, 0.85, 0.3] : undefined });

@@ -204,9 +204,10 @@ export class Game {
       }
 
     // Itens e criaturas ordenados pela base (y).
+    // Itens maiores que um tile (casas, árvores) são ancorados embaixo: varre uma margem extra.
     const drawables: { y: number; draw: () => void }[] = [];
-    for (let ty = ty0; ty <= ty1; ty++)
-      for (let tx = tx0; tx <= tx1; tx++) {
+    for (let ty = ty0 - 1; ty <= ty1 + 5; ty++)
+      for (let tx = tx0 - 2; tx <= tx1 + 2; tx++) {
         const stack = this.world.items.get(ty * this.world.width + tx);
         if (!stack) continue;
         const sx = tx * TILE_PX - this.camX, sy = ty * TILE_PX - this.camY;
@@ -242,8 +243,10 @@ export class Game {
     const hurt = now < e.hurtUntil;
     const blink = hurt && Math.floor(now / 60) % 2 === 0;
     this.r.rect(x - 5, y - 1, 10, 3, [0.05, 0.05, 0.05], 0.25); // sombra
-    this.sprites.creature(e.look, e.dir, anim, now, x, y, { alpha: dead ? 0.35 : 1, tint: blink ? [1, 1, 1] : undefined });
-    if (e.state === EntityState.Attack && now - e.attackStart < 200) {
+    this.sprites.creature(e.look, e.dir, anim, anim === 'attack' ? now - e.attackStart : now, x, y,
+      { alpha: dead ? 0.35 : 1, tint: blink ? [1, 1, 1] : undefined });
+    // Outfits sem quadros de ataque próprios ganham o efeito de corte por cima.
+    if (e.state === EntityState.Attack && now - e.attackStart < 200 && this.sprites.attackFrames(e.look) <= 1) {
       const off = [[-8, 0], [-22, -16], [-8, -30], [6, -16]][e.dir];
       this.sprites.effect('slash', e.dir, x + off[0], y + off[1], 1 - (now - e.attackStart) / 200);
     }

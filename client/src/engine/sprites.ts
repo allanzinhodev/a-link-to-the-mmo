@@ -16,18 +16,29 @@ export class SpriteBank {
     if (t) this.r.draw(this.textures[t.sheet], t.x, t.y, t.w, t.h, x, y);
   }
 
-  item(id: number, x: number, y: number, alpha = 1) {
+  item(id: number, x: number, y: number, alpha = 1, showEditorOnly = false) {
     const t = this.catalog.items[id];
-    if (t) this.r.draw(this.textures[t.sheet], t.x, t.y, t.w, t.h, x, y, { alpha });
+    if (!t) return;
+    if (t.editorOnly) {
+      if (showEditorOnly) this.r.rect(x + 1, y + 1, t.w - 2, t.h - 2, [0.9, 0.2, 0.2], 0.35);
+      return;
+    }
+    this.r.draw(this.textures[t.sheet], t.x, t.y, t.w, t.h, x + (t.ox ?? 0), y + (t.oy ?? 0), { alpha });
   }
 
-  // (x, y) = centro dos pés, em pixels de jogo.
+  // Quantos quadros a animação de ataque tem (1 = o jogo desenha o efeito de corte por cima).
+  attackFrames(look: number) { return this.catalog.creatures[look]?.animations.attack?.length ?? 1; }
+
+  // (x, y) = centro dos pés, em pixels de jogo. Para 'attack', timeMs é o tempo desde o início
+  // do golpe e a animação não repete.
   creature(look: number, dir: number, anim: AnimName, timeMs: number, x: number, y: number,
            opts?: { alpha?: number; tint?: [number, number, number] }) {
     const c = this.catalog.creatures[look];
     if (!c) return;
     const frames = c.animations[anim] ?? c.animations.idle;
-    const frame = frames[Math.floor(timeMs / 130) % frames.length];
+    const frame = anim === 'attack'
+      ? frames[Math.min(frames.length - 1, Math.floor(timeMs / 75))]
+      : frames[Math.floor(timeMs / 130) % frames.length];
     this.r.draw(this.textures[c.sheet], c.x + frame * c.frameW, c.y + dir * c.frameH, c.frameW, c.frameH,
       Math.round(x - c.frameW / 2), Math.round(y - c.frameH + 4), opts);
   }

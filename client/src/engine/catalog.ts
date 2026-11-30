@@ -1,5 +1,10 @@
 // Catálogo de assets (assets/catalog.json) e carregamento das spritesheets.
-export interface SpriteRect { name: string; sheet: string; x: number; y: number; w: number; h: number; solid?: boolean }
+// ox/oy deslocam o desenho em relação ao tile (objetos maiores que 16x16, como casas e árvores).
+// editorOnly: marcador invisível no jogo (ex.: bloqueio de colisão em volta de uma casa).
+export interface SpriteRect {
+  name: string; sheet: string; x: number; y: number; w: number; h: number;
+  solid?: boolean; ox?: number; oy?: number; editorOnly?: boolean;
+}
 export interface CreatureDef {
   name: string; kind: 'outfit' | 'monster' | 'npc'; sheet: string; x: number; y: number;
   frameW: number; frameH: number; animations: Record<string, number[]>; directions: string[];
