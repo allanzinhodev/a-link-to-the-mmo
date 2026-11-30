@@ -1,0 +1,12 @@
+{
+  "name": "Mercadora Lia",
+  "look": 301,
+  "x": 133,
+  "y": 126,
+  "walkRadius": 1,
+  "script": "mercadora.lua",
+  "greeting": "Olá, viajante! Minha loja abre em breve.",
+  "topics": {
+    "loja": "Ainda estou arrumando as prateleiras. Volte mais tarde!"
+  }
+}
