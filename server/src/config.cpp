@@ -28,6 +28,7 @@ void readBool(lua_State* L, const char* key, bool& out) {
 
 bool Config::load(const std::string& baseDir) {
 	lua_State* L = luaL_newstate();
+	luaL_openlibs(L); // config.lua é confiável: permite os.getenv para Docker
 	for (const char* name : {"config.lua", "config.local.lua"}) {
 		auto path = std::filesystem::path(baseDir) / name;
 		if (!std::filesystem::exists(path)) continue;

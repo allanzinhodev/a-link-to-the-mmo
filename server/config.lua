@@ -7,7 +7,7 @@
 -- ou uma rede interna do Docker.
 bindAddress = "0.0.0.0"
 port = 7172
-trustProxy = false          -- true só atrás do proxy: usa X-Forwarded-For como IP do cliente
+trustProxy = os.getenv("TRUST_PROXY") == "1"         -- true só atrás do proxy: usa X-Forwarded-For como IP do cliente
 
 -- Proteções (equivalentes ao maxPacketsPerSecond / timeBetweenActions do TFS)
 maxPacketsPerSecond = 40
@@ -20,11 +20,12 @@ sessionTtl = 900            -- s, sessão HTTP para listar e criar personagens
 allowRegistration = true
 
 -- MySQL / MariaDB
-mysqlHost = "127.0.0.1"
-mysqlUser = "mmo"
-mysqlPass = "mmo"
-mysqlDatabase = "mmo"
-mysqlPort = 3306
+-- Variáveis de ambiente (MYSQL_HOST etc.) têm prioridade, útil no Docker.
+mysqlHost = os.getenv("MYSQL_HOST") or "127.0.0.1"
+mysqlUser = os.getenv("MYSQL_USER") or "mmo"
+mysqlPass = os.getenv("MYSQL_PASSWORD") or "mmo"
+mysqlDatabase = os.getenv("MYSQL_DATABASE") or "mmo"
+mysqlPort = tonumber(os.getenv("MYSQL_PORT") or "3306")
 
 -- Mundo
 worldDir = "world"

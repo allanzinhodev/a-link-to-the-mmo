@@ -1,0 +1,15 @@
+# TLS automático (Let's Encrypt em domínio real, certificado local em "localhost").
+# Substitui o RSA + XTEA do forgottenserver: tudo entre navegador e proxy é HTTPS/WSS.
+{$SITE_ADDRESS} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Content-Security-Policy "default-src 'self'; connect-src 'self' wss:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'"
+	}
+	reverse_proxy /api/* server:7172
+	reverse_proxy /ws server:7172
+	root * /srv/client
+	file_server
+}
