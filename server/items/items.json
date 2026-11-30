@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "ground": [
+    {
+      "id": 1,
+      "name": "Grama",
+      "flags": []
+    },
+    {
+      "id": 2,
+      "name": "Grama florida",
+      "flags": []
+    },
+    {
+      "id": 3,
+      "name": "Terra",
+      "flags": []
+    },
+    {
+      "id": 4,
+      "name": "Areia",
+      "flags": []
+    },
+    {
+      "id": 5,
+      "name": "Água",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Piso de pedra",
+      "flags": []
+    },
+    {
+      "id": 7,
+      "name": "Chão de caverna",
+      "flags": []
+    },
+    {
+      "id": 8,
+      "name": "Parede de caverna",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Piso de madeira",
+      "flags": []
+    }
+  ],
+  "items": [
+    {
+      "id": 100,
+      "name": "Árvore",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 101,
+      "name": "Arbusto",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Pedra",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Cerca",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Parede de casa",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Telhado",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Porta",
+      "flags": []
+    },
+    {
+      "id": 107,
+      "name": "Placa",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 108,
+      "name": "Baú",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 109,
+      "name": "Poço",
+      "flags": [
+        "blocking"
+      ]
+    },
+    {
+      "id": 110,
+      "name": "Entrada de caverna",
+      "flags": []
+    }
+  ]
+}
