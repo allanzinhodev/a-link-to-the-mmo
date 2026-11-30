@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "spawns": [
+    {
+      "monster": "gosma",
+      "x": 140,
+      "y": 175,
+      "radius": 10,
+      "count": 6,
+      "respawnSeconds": 20
+    },
+    {
+      "monster": "gosma",
+      "x": 60,
+      "y": 160,
+      "radius": 12,
+      "count": 6,
+      "respawnSeconds": 20
+    },
+    {
+      "monster": "gosma",
+      "x": 128,
+      "y": 60,
+      "radius": 10,
+      "count": 5,
+      "respawnSeconds": 20
+    },
+    {
+      "monster": "tronco",
+      "x": 50,
+      "y": 55,
+      "radius": 14,
+      "count": 6,
+      "respawnSeconds": 40
+    },
+    {
+      "monster": "espinhudo",
+      "x": 40,
+      "y": 215,
+      "radius": 10,
+      "count": 4,
+      "respawnSeconds": 40
+    },
+    {
+      "monster": "morcego",
+      "x": 170,
+      "y": 190,
+      "radius": 6,
+      "count": 4,
+      "respawnSeconds": 30
+    },
+    {
+      "monster": "morcego",
+      "x": 210,
+      "y": 200,
+      "radius": 6,
+      "count": 4,
+      "respawnSeconds": 30
+    },
+    {
+      "monster": "espinhudo",
+      "x": 195,
+      "y": 228,
+      "radius": 5,
+      "count": 3,
+      "respawnSeconds": 60
+    }
+  ]
+}

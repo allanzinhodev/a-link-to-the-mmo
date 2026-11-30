@@ -1,0 +1,43 @@
+# Desenvolvimento: `docker compose up -d mysql` e rode servidor/cliente localmente.
+# Tudo em containers (com TLS pelo Caddy): `docker compose --profile full up -d --build`.
+services:
+  mysql:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: mmo
+      MARIADB_USER: mmo
+      MARIADB_PASSWORD: mmo
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: [mysql-data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  server:
+    profiles: [full]
+    build: { context: ., dockerfile: server/Dockerfile }
+    environment:
+      MYSQL_HOST: mysql
+      TRUST_PROXY: "1"
+    depends_on:
+      mysql: { condition: service_healthy }
+    # Sem porta publicada: só o Caddy fala com o servidor, pela rede interna.
+    expose: ["7172"]
+
+  caddy:
+    profiles: [full]
+    image: caddy:2.8
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./client/dist:/srv/client:ro
+      - caddy-data:/data
+    depends_on: [server]
+
+volumes:
+  mysql-data:
+  caddy-data:

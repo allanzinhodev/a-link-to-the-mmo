@@ -1,0 +1,13 @@
+{
+  "name": "Ancião Bento",
+  "look": 300,
+  "x": 124,
+  "y": 121,
+  "walkRadius": 2,
+  "script": "anciao.lua",
+  "greeting": "Bem-vindo ao Vale do Começo! As gosmas andam inquietas nos campos.",
+  "topics": {
+    "caverna": "A caverna fica a sudeste. Leve coragem e não vá sozinho.",
+    "missao": "Traga-me notícias da floresta do noroeste."
+  }
+}

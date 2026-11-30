@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Editor de mapa</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <strong>Editor</strong>
+    <nav>
+      <button data-tab="map" aria-pressed="true">Mapa</button>
+      <button data-tab="assets" aria-pressed="false">Assets</button>
+    </nav>
+    <span id="status"></span>
+    <button id="save" class="primary">Salvar</button>
+  </header>
+
+  <main id="tab-map">
+    <aside class="side">
+      <section>
+        <h3>Ferramenta</h3>
+        <div class="tools" id="tools"></div>
+        <label class="inline">Pincel <select id="brush"><option>1</option><option>3</option><option>5</option></select></label>
+      </section>
+      <section id="palette-section">
+        <h3>Chão</h3>
+        <div class="palette" id="palette-ground"></div>
+        <h3>Itens</h3>
+        <div class="palette" id="palette-items"></div>
+      </section>
+      <section id="inspector"></section>
+    </aside>
+    <div class="viewport">
+      <canvas id="map-canvas"></canvas>
+      <div class="zoom">
+        <button id="zoom-out">−</button><span id="zoom-level"></span><button id="zoom-in">+</button>
+        <button id="undo" title="Desfazer (Ctrl+Z)">↶</button>
+      </div>
+      <div id="cursor-info"></div>
+    </div>
+  </main>
+
+  <main id="tab-assets" hidden>
+    <aside class="side">
+      <section>
+        <h3>Categoria</h3>
+        <div class="tools" id="asset-cats"></div>
+      </section>
+      <section>
+        <h3>Importar PNG</h3>
+        <p class="hint" id="import-hint"></p>
+        <input type="file" id="import-file" accept="image/png" />
+        <label>Nome <input id="import-name" /></label>
+        <label class="inline"><input type="checkbox" id="import-blocking" /> Bloqueia passagem</label>
+        <label class="inline">Tipo <select id="import-kind"><option value="outfit">outfit</option><option value="monster">monstro</option><option value="npc">npc</option></select></label>
+        <button id="import-go" class="primary">Adicionar ao catálogo</button>
+      </section>
+    </aside>
+    <div class="asset-grid" id="asset-grid"></div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

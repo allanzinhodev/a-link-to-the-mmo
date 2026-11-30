@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#14121c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>A Link to the MMO</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="screen"></canvas>
+  <div id="labels"></div>
+
+  <!-- HUD -->
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="hp"><div class="hp-fill" id="hp-fill"></div><span id="hp-text"></span></div>
+      <div class="hud-buttons">
+        <button id="btn-outfit" title="Trocar outfit">Outfit</button>
+        <button id="btn-chat" title="Chat (Enter)">Chat</button>
+        <button id="btn-mute" title="Música">♪</button>
+      </div>
+    </div>
+    <div id="chat-log"></div>
+    <form id="chat-form" hidden><input id="chat-input" maxlength="120" autocomplete="off" placeholder="Fale algo…" /></form>
+    <div id="ping"></div>
+  </div>
+
+  <!-- Controles de toque -->
+  <div id="touch" hidden>
+    <div id="stick-zone"><div id="stick"><div id="knob"></div></div></div>
+    <button id="btn-attack" aria-label="Atacar">⚔</button>
+  </div>
+
+  <!-- Telas de login e personagens -->
+  <div id="panel" class="panel">
+    <h1>A Link to the MMO</h1>
+    <form id="login-form">
+      <label>Conta <input id="account" autocomplete="username" required minlength="3" maxlength="32" /></label>
+      <label>Senha <input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" /></label>
+      <div class="row">
+        <button type="submit">Entrar</button>
+        <button type="button" id="btn-register" class="secondary">Criar conta</button>
+      </div>
+    </form>
+    <div id="chars" hidden>
+      <h2>Personagens</h2>
+      <ul id="char-list"></ul>
+      <form id="create-form">
+        <h3>Novo personagem</h3>
+        <label>Nome <input id="char-name" required minlength="3" maxlength="20" pattern="[A-Za-z ]+" /></label>
+        <div id="outfit-choices" class="outfits"></div>
+        <button type="submit">Criar</button>
+      </form>
+    </div>
+    <p id="message" role="status"></p>
+    <p class="hint">Teclado: WASD/setas para andar, Espaço para atacar, Enter para o chat. No celular: arraste à esquerda para andar e toque ⚔ para atacar.</p>
+  </div>
+
+  <div id="outfit-picker" class="panel small" hidden>
+    <h2>Escolha o outfit</h2>
+    <div id="outfit-picker-list" class="outfits"></div>
+    <button id="outfit-close" class="secondary">Fechar</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
