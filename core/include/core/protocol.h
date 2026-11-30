@@ -7,13 +7,14 @@ namespace core::protocol {
 
 constexpr uint16_t VERSION = 1;
 constexpr uint32_t MAX_MESSAGE_SIZE = 4096;
+constexpr uint8_t BUTTON_ATTACK = 1;
+constexpr uint16_t MAX_CHAT_LENGTH = 120;
 
 // Cliente -> servidor. Todo pacote começa com u32 de sequência e u8 de opcode.
 enum class ClientOp : uint8_t {
 	Hello = 0x01,     // u16 version, string token, u32 characterId
 	Ping = 0x02,      // u32 clientTime
-	Input = 0x10,     // u32 inputSeq, i8 dx, i8 dy
-	Attack = 0x11,    // u32 inputSeq
+	Input = 0x10,     // u32 inputSeq, i8 dx, i8 dy, u8 buttons (bit 0 = atacar)
 	SetOutfit = 0x20, // u16 outfitId
 	Chat = 0x30,      // string text
 };
