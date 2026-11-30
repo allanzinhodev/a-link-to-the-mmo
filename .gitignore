@@ -1,0 +1,7 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+server/config.local.lua
+client/public/core.*
